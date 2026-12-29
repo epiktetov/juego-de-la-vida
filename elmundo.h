@@ -1,5 +1,5 @@
 //------------------------------------------------------+----------------------
-// juego de la vida     el Mundo (the World) header     | (c) Epi MG, 2002,2011
+// juego de la vida     el Mundo (the World) header     | (c) Epi MG, 2002-2026
 //------------------------------------------------------+----------------------
 #ifndef EL_MUNDO_H_INCLUDED
 #define EL_MUNDO_H_INCLUDED

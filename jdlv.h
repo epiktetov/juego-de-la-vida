@@ -1,5 +1,5 @@
 //------------------------------------------------------+----------------------
-// juego de la vida      Самый главный header файл      | (c) Epi MG, 2002-2017
+// juego de la vida      Самый главный header файл      | (c) Epi MG, 2002-2026
 //------------------------------------------------------+----------------------
 #ifndef JDLV_H_INCLUDED // Viewer/editor/etc for Conway's Game of Life (+color)
 #define JDLV_H_INCLUDED // by Michael Epiktetov (М.Г.Эпиктетов), epi@ieee.org
@@ -19,11 +19,11 @@ typedef enum { elModeView = 1,
 /*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -*/
 typedef enum { elcBlack   = 0, elcNegro   = 0, elcDefault   =  0,
                elcRed     = 1, elcRojo    = 1,
-               elcGreen   = 2, elcVerde   = 2, elcRandomRed = 40,
+               elcGreen   = 2, elcVerde   = 2,
+               elcYellow  = 3, elcCastano = 3, elcRandomRed = 40,
                elcBlue    = 4, elcAzul    = 4, elcRandomAny = 42,
-               elcYellow  = 3, elcCastano = 3,
                elcMagenta = 5,
-               elcCyan    = 6, elcCianico = 6, elcMax = 7, elcDead = 8
+               elcCyan    = 6,     elcMax = 7,  elcDead = 8
 } elColor;
 /*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -*/
 typedef enum {
@@ -47,9 +47,7 @@ class jdlvFrame : public QMainWindow // QDialog
                               *pasteClipboard, *copyBnW, *copyCLR, *newWin;
   QMenu *colorMenu;
   QLabel  *magText, *playGen;
-  QAction *fitView, *prevGen, *nextGen, *playStop;
-//+
-  QSlider *speedSlider;
+  QAction *fitView, *prevGen, *nextGen, *playStop;    QSlider *speedSlider;
 public slots:
   void ToggleTime(bool on); void ShowInfo();
   void SetModeView();
@@ -57,12 +55,11 @@ public slots:
   void PopupColorMenu(); void SelectColor(QAction *choice);
   void OpenFile();
   void DoReload();
-  void DeleteSelected(); void CropSelected(); void DoTermination(bool inside);
-  void PasteClipboard(); void CopyBnW();
-  void NewWindow();      void CopyCLR();
+  void DeleteSelected(); void DoTermination(bool doInside);
+  void   CropSelected();
   void UpdateMag();
-  void DoFitView();
-  void DoPrevGen();                    void ChangeSpeed  (int newSpeed);
+  void DoFitView(); void CopyBnW();
+  void DoPrevGen(); void CopyCLR();    void ChangeSpeed  (int newSpeed);
   void DoNextGen(); void DoPlayStop(); void timerEvent(QTimerEvent *ev);
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 public:    jdlvFrame(const char *fileToLoad);
@@ -71,6 +68,7 @@ public:    jdlvFrame(const char *fileToLoad);
 protected:
   void SetWinTitle();
   void PreparePlay();
+  void StopPlaying();
 public:
   bool changesAllowed() const { return (eM == elModeEdit && genNo == 0); }
   void notifyOfChange(void);

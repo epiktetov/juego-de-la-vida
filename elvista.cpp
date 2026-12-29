@@ -1,5 +1,5 @@
 //------------------------------------------------------+----------------------
-// juego de la vida       el Vista (the View) code      | (c) Epi MG, 2002,2011
+// juego de la vida       el Vista (the View) code      | (c) Epi MG, 2002-2026
 //------------------------------------------------------+----------------------
 #include <QtGui> // elVista (the View) is responsible for visual representation
 
@@ -7,29 +7,30 @@
 #include "elvista.h"
 #include "elmundo.h"
 
-QIcon *enBlancoIco, *enRojoIco, *enCastanoIco, *enVerdeIco, *enAzulIco;
+QIcon *enBlancoIco, *enRojoIco, *enCastanoIco, *enVerdeIco,
+                    *enAzulIco, *enMagentaIco, *enNegroIco;
 /*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -*/
 static  QColor visColors[elvcMax]; /* indexed by elVisColor enum, see jdlv.h */
 void elVista::initColors(void)
 {
-  visColors[ 0].setHsvF(  0.0/360,0.0,  0.0); // ... black
-  visColors[ 8].setHsvF(200.0/360,0.333,1.0); // black ghost
+  visColors[ 0].setHsvF(220.0/360,1.0,  0.3); // ... black (actually dark blue)
+  visColors[ 8].setHsvF(200.0/360,0.25, 1.0); // black ghost
   visColors[ 1].setHsvF(  0.0/360,1.0,  0.6); // ..R red
-  visColors[ 9].setHsvF(  0.0/360,0.16, 1.0); // ..R red
+  visColors[ 9].setHsvF(  0.0/360,0.16, 1.0); // ..R red ghost
   visColors[ 2].setHsvF(120.0/360,0.8,  0.5); // .G. green
-  visColors[10].setHsvF(120.0/360,0.25, 1.0); // .G. green
-  visColors[ 3].setHsvF( 40.0/360,1.0,  0.4); // .GR yellow
-  visColors[11].setHsvF( 40.0/360,0.25, 0.9); // .GR yellow
-  visColors[ 4].setHsvF(220.0/360,1.0,  0.6); // B.. blue
-  visColors[12].setHsvF(220.0/360,0.25, 1.0); // B.. blue
-  visColors[ 5].setHsvF(300.0/360,1.0,  0.4); // B.R magenta
-  visColors[13].setHsvF(300.0/360,0.16, 1.0); // B.R magenta
-  visColors[ 6].setHsvF(180.0/360,1.0,  0.4); // BG. cyan
-  visColors[14].setHsvF(180.0/360,0.25, 0.9); // BG. cyan
+  visColors[10].setHsvF(120.0/360,0.25, 1.0); // .G. green ghost
+  visColors[ 3].setHsvF( 50.0/360,1.0,  0.6); // .GR yellow (brown)
+  visColors[11].setHsvF( 50.0/360,0.25, 0.9); // .GR yellow ghost
+  visColors[ 4].setHsvF(220.0/360,1.0,  0.6); // B.. blue (unused)
+  visColors[12].setHsvF(220.0/360,0.25, 1.0); // B.. blue ghost
+  visColors[ 5].setHsvF(300.0/360,1.0,  0.6); // B.R magenta
+  visColors[13].setHsvF(300.0/360,0.16, 1.0); // B.R magenta ghost
+  visColors[ 6].setHsvF(180.0/360,1.0,  0.4); // BG. cyan (unused)
+  visColors[14].setHsvF(180.0/360,0.25, 0.9); // BG. cyan ghost
   visColors[ 7].setHsvF(  0.0/360,1.0,  1.0); // xxx not used
   visColors[15].setHsvF(  0.0/360,1.0,  1.0); // xxx not used
   visColors[elvcGrid] = QColor("white");
-  visColors[elvcBackground].setHsvF(200.0/360,0.2,1.0);
+  visColors[elvcBackground].setHsvF(200.0/360,0.1,1.0);
   visColors[elvcInfoText]  .setHsvF(200.0/360,0.8,0.8);
   visColors[elvcRectBorder].setHsvF(240.0/360,0.8,0.8);
   visColors[elvcRectFill]  .setHsvF(240.0/360,0.2,1.0);
@@ -38,10 +39,12 @@ void elVista::initColors(void)
   QPixmap blank("buttons/empty1.png");
   QRect colorBlock(5,5,11,11);
   QPainter dc(&blank);                   enBlancoIco  = new QIcon(blank);
+  dc.fillRect(colorBlock, visColors[0]); enNegroIco   = new QIcon(blank);
   dc.fillRect(colorBlock, visColors[1]); enRojoIco    = new QIcon(blank);
   dc.fillRect(colorBlock, visColors[2]); enVerdeIco   = new QIcon(blank);
   dc.fillRect(colorBlock, visColors[3]); enCastanoIco = new QIcon(blank);
   dc.fillRect(colorBlock, visColors[4]); enAzulIco    = new QIcon(blank);
+  dc.fillRect(colorBlock, visColors[5]); enMagentaIco = new QIcon(blank);
 }
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 elVista::elVista (jdlvFrame *father, elMundo *lookingAtWorld)
@@ -307,12 +310,6 @@ void elVista::mouseReleaseEvent (QMouseEvent*)
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 void elVista::wheelEvent (QWheelEvent *ev)
 {
-  if (ev->modifiers() & (Qt::ALT|Qt::META|Qt::CTRL))
-       { resizeVista(ev->delta() > 0 ? +1 : -1, ev->x(), ev->y()); update(); }
-  else {
-    int delta = ev->delta()/2;
-    if ((ev->modifiers() & Qt::SHIFT) || ev->orientation() == Qt::Horizontal)
-         x_center = Xvis2abs(Xabs2vis(x_center)-delta);
-    else y_center = Yvis2abs(Yabs2vis(y_center)-delta); updateTheWorld();
-} }
+  resizeVista(ev->delta() > 0 ? +1 : -1, ev->x(), ev->y()); update();
+}
 //-----------------------------------------------------------------------------

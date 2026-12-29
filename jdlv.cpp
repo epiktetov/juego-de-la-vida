@@ -1,5 +1,5 @@
 //------------------------------------------------------+----------------------
-// juego de la vida      Startup and main controls      | (c) Epi MG, 2002-2017
+// juego de la vida      Startup and main controls      | (c) Epi MG, 2002-2026
 //------------------------------------------------------+----------------------
 #include <QApplication>
 #include <QFileDialog>
@@ -83,13 +83,13 @@ public: permanentToolBar(const QString &title, QWidget *parent = 0)
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 jdlvFrame::jdlvFrame (const char *fileToLoad) : nextWorld(NULL),
   isChanged(false),
-    eM(elModeView), genNo(0), curColor(0), speed(3), timerID(0)
+    eM(elModeEdit), genNo(0), curColor(0), speed(3), timerID(0)
 {
   QFont fixedFont(jdlvFONTFACENAME, jdlvFONTSIZE);
         fixedFont.setStyleHint(QFont::TypeWriter);
   primeWorld = new_elMundoA();
-  vista = new elVista (this, primeWorld); setCentralWidget(vista);
-  vista->setMinimumSize(720, 480);
+  vista = new elVista(this, primeWorld); setCentralWidget(vista);
+  vista->setMinimumSize     (1280, 800);
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   QToolBar *bottom = new permanentToolBar("ctrl", this);
   bottom->setFloatable(false);
@@ -100,21 +100,23 @@ jdlvFrame::jdlvFrame (const char *fileToLoad) : nextWorld(NULL),
   connect(showTimeCB, SIGNAL(triggered(bool)), this, SLOT(ToggleTime(bool)));
   connect(showInfoPB, SIGNAL(triggered()),     this, SLOT(ShowInfo()));
   bottom->addAction(showTimeCB);
-  bottom->addAction(showInfoPB);         showInfoPB->setEnabled(false); //+
   bottom->addWidget(new QLabel(" "));
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   QActionGroup *modeGroup = new QActionGroup(this);
   modeEdit = new QAction(QIcon(":/pen-in-box.png"),QString("Edit (X)"),  this);
   modeView = new QAction(QIcon(":/eye-half.png"),  QString("View (Z)"),  this);
-  setColor = new QAction(QIcon(":/empty1.png"),    QString("color"),     this);
+  setColor = new QAction(QIcon(":/empty1.png"),       QString("color"),  this);
+  prevGen =  new QAction(QIcon(":/step-back.png"),    QString("back"),   this);
+  nextGen =  new QAction(QIcon(":/go-forward.png") ,  QString("step"),   this);
+  playStop = new QAction(QIcon(":/fast-forward.png"), QString("go!"),    this);
   connect(modeView, SIGNAL(triggered()), this, SLOT(SetModeView()));
   connect(modeEdit, SIGNAL(triggered()), this, SLOT(SetModeEdit()));
   connect(setColor, SIGNAL(triggered()), this, SLOT(PopupColorMenu()));
   showTimeCB->setCheckable(true);
   modeEdit  ->setCheckable(true); modeEdit->setShortcut(QKeySequence("X"));
-  modeView  ->setCheckable(true); modeView->setShortcut(QKeySequence("Z"));
-  modeView  ->setChecked  (true);
-  modeGroup->addAction(modeView); bottom->addAction(modeView);
+//modeView  ->setCheckable(true); modeView->setShortcut(QKeySequence("Z"));
+  modeEdit  ->setChecked  (true);           // bottom->addAction(modeView);
+  modeGroup->addAction(modeView); bottom->addAction(prevGen);
   modeGroup->addAction(modeEdit); bottom->addAction(modeEdit);
                                   bottom->addAction(setColor);
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -129,35 +131,30 @@ jdlvFrame::jdlvFrame (const char *fileToLoad) : nextWorld(NULL),
   QMenu *edit_menu = menuBar()->addMenu("Edit");
   deleteSelected = new QAction(QString("delete"), this);
   deleteSelected->setShortcut(QKeySequence("Del"));
-  cropSelected   = new QAction(QString("crop"), this);
-  pasteClipboard =
-            new QAction(QIcon(":/win-paste.png"),   QString("paste"),    this);
+  cropSelected = new QAction(QString("crop"), this);
+  cropSelected->setShortcut(QKeySequence("Shift+Del"));
   copyCLR = new QAction(QIcon(":/export-blue.png"), QString("copy"),     this);
   copyBnW = new QAction(QIcon(":/export-mono.png"), QString("copy b/w"), this);
-  newWin = new QAction(QIcon(":/windows1.png"),   QString("new window"), this);
-  bottom->addAction(pasteClipboard);     pasteClipboard->setEnabled(false); //+
-  bottom->addAction(copyCLR); copyCLR->setShortcut(QKeySequence("Ctrl+C"));
+  bottom->addAction(copyCLR);     copyCLR->setShortcut(QKeySequence("Ctrl+C"));
   bottom->addAction(copyBnW);
-  bottom->addAction(newWin);       newWin->setEnabled(false); //+
   connect(deleteSelected, SIGNAL(triggered()), this, SLOT(DeleteSelected()));
   connect(  cropSelected, SIGNAL(triggered()), this, SLOT(  CropSelected()));
-  connect(pasteClipboard, SIGNAL(triggered()), this, SLOT(PasteClipboard()));
   connect(copyCLR, SIGNAL(triggered()), this, SLOT(CopyCLR()));
   connect(copyBnW, SIGNAL(triggered()), this, SLOT(CopyBnW()));
-  connect(newWin, SIGNAL(triggered()), this, SLOT(NewWindow()));
   edit_menu->addAction(deleteSelected);
   edit_menu->addAction(  cropSelected); edit_menu->addSeparator();
-  edit_menu->addAction(pasteClipboard); edit_menu->addAction(copyCLR);
+                                        edit_menu->addAction(copyCLR);
                                         edit_menu->addAction(copyBnW);
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   colorMenu = menuBar()->addMenu("Color");
 #define ADD_colorMenu(ico,text,shortcut) \
   colorMenu->addAction(*ico,text)->setShortcut(QKeySequence(shortcut))
-  ADD_colorMenu(enBlancoIco,            "blanco",     "B");
+  ADD_colorMenu(enNegroIco,             "blanco",     "B");
   ADD_colorMenu(enRojoIco,              "rojo (red)", "R");
   ADD_colorMenu(enCastanoIco, Utf8("castaño (brown)"),"C");
   ADD_colorMenu(enVerdeIco,          "verde (green)", "V");
-  ADD_colorMenu(enAzulIco,             "azul (blue)", "A");
+  ADD_colorMenu(enMagentaIco,        "g = magenta!",  "G");
+//   ADD_colorMenu(enAzulIco,          "azul (blue)", "A");
   colorMenu->addSeparator();
   colorMenu->addAction("random Bicolor")->setShortcut(QKeySequence("Ctrl+B"));
   colorMenu->addAction("random Recolor")->setShortcut(QKeySequence("Ctrl+R"));
@@ -179,9 +176,6 @@ jdlvFrame::jdlvFrame (const char *fileToLoad) : nextWorld(NULL),
   playGen = new QLabel(QString("0"));
   playGen->setAlignment(Qt::AlignRight|Qt::AlignVCenter);
   playGen->setMinimumSize(QSize(66,25));
-  prevGen =  new QAction(QIcon(":/step-back.png"),    QString("back"), this);
-  nextGen =  new QAction(QIcon(":/go-forward.png") ,  QString("step"), this);
-  playStop = new QAction(QIcon(":/fast-forward.png"), QString("go!"),  this);
   connect(prevGen,  SIGNAL(triggered()), this, SLOT(DoPrevGen()));
   connect(nextGen,  SIGNAL(triggered()), this, SLOT(DoNextGen()));
   connect(playStop, SIGNAL(triggered()), this, SLOT(DoPlayStop()));
@@ -200,6 +194,11 @@ jdlvFrame::jdlvFrame (const char *fileToLoad) : nextWorld(NULL),
   bottom->addAction(nextGen);
   bottom->addWidget(speedSlider);
   bottom->addAction(playStop);
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  QWidget *spacer = new QWidget(bottom);
+  spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+  bottom->addWidget(spacer);              showInfoPB->setEnabled(false);
+  bottom->addAction(showInfoPB);
   addToolBar(Qt::BottomToolBarArea, bottom);
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   if (fileToLoad) LoadTheWorld(fileToLoad);
@@ -236,10 +235,14 @@ void jdlvFrame::SetModeView()
 }
 void jdlvFrame::SetModeEdit()
 {
-  if (eM == elModePlay) DoPlayStop();
-                        DoPrevGen();
-  eM = elModeEdit;
-}
+  bool worldChanged = (genNo && nextWorld);
+  StopPlaying();
+  if (worldChanged) { delete primeWorld;
+                             primeWorld = nextWorld; nextWorld = NULL;
+  }                              // ^
+  vista->lookAtThis(primeWorld); // if world was changed, adopt its new state,
+  vista->updateTheWorld();       // dropping what we had before (TODO: save it
+}                                // somewhere to support reverting full undo)
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 void jdlvFrame::SelectColor (QAction *act) // called from menu action
 {                                          //
@@ -253,10 +256,8 @@ void jdlvFrame::SelectColor (QAction *act) // called from menu action
     case 'b': curColor = elcDefault; cl = 'o'; break; // -- "blanco"
     case 'r': curColor = elcRojo;              break;
     case 'v': curColor = elcVerde;             break;
-    case 'a': curColor = elcAzul;              break;
-    case 'x': curColor = elcCianico;           break;
     case 'c': curColor = elcCastano;           break;
-    case 'z': curColor = elcMagenta;           break;
+    case 'g': curColor = elcMagenta; cl = 'z'; break;
     case 'U':
       { elRecolorator uc("ooooooo"); // everything -> default color ("blanco")
         primeWorld->changeTheWorld(uc);
@@ -313,7 +314,6 @@ public:
 QClipboard *ClipSaver::theClipboard = NULL;
 QClipboard::Mode ClipSaver::clipMode;
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-void jdlvFrame::PasteClipboard() { }
 void jdlvFrame::CopyBnW()
 {
   elMundo *world = (genNo && nextWorld) ? nextWorld : primeWorld;
@@ -324,7 +324,6 @@ void jdlvFrame::CopyCLR()
   elMundo *world = (genNo && nextWorld) ? nextWorld : primeWorld;
   ClipSaver saver(*world);                      saver.save(true);
 }
-void jdlvFrame::NewWindow() { }
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 void jdlvFrame::DoFitView() { vista->resize_to_fit(); }
 void jdlvFrame::UpdateMag() { QString S; S.sprintf("%+3d",vista->get_mag());
@@ -334,18 +333,24 @@ void jdlvFrame::PreparePlay()
 {
   if (genNo && nextWorld) return;
   else {
-    if (eM == elModeEdit) modeView->setChecked(true); eM = elModeView;
+    if (eM == elModeEdit) modeEdit->setChecked(false);      eM = elModeView;
     if (nextWorld) nextWorld->clearTheWorld();
     else           nextWorld = new_elMundoA(); vista->lookAtThis(nextWorld);
     prevGen->setEnabled(true);
 } }
+void jdlvFrame::StopPlaying()
+{
+  if (eM & elModePlay) DoPlayStop(); eM = elModeEdit;
+  modeEdit->setChecked(true);
+  playGen->setText("0");
+  prevGen->setEnabled(false); genNo = 0;
+}
 void jdlvFrame::DoPrevGen() // until full undo is implemented, "prev gen" means
 {                           // reverting back to the (untouched) primeWorld
-  if (genNo && nextWorld) {
-    if (eM & elModePlay) DoPlayStop();         genNo = 0;
-    vista->lookAtThis(primeWorld); playGen->setText("0");
-    vista->updateTheWorld();       prevGen->setEnabled(false);
-} }
+  StopPlaying();
+  vista->lookAtThis(primeWorld);
+  vista->updateTheWorld();
+}
 void jdlvFrame::DoNextGen() { PreparePlay(); timerEvent(NULL); }
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 int speed2msec[] = { -1, 600, 150, 30, 0 };

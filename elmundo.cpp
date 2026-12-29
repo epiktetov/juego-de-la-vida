@@ -1,5 +1,5 @@
 //------------------------------------------------------+----------------------
-// juego de la vida      el Mundo (the World) code      | (c) Epi MG, 2002,2011
+// juego de la vida      el Mundo (the World) code      | (c) Epi MG, 2002-2026
 //------------------------------------------------------+----------------------
 #include <QFile>           // elMundo (the World) keeps the world of Life cells
 #include <QTextStream>
@@ -128,12 +128,10 @@ bool elMundo::pasteRLEX_add (QString line, elMatriz& M, int o_color)
       // Because 'b' is already taken, we have to use Spanish name for Blue...
       // so adding a few other names for consistency:
       //
-      case 'k': clr = elcBlack;   break;  case 'n': clr = elcNegro;   break;
-      case 'g': clr = elcGreen;   break;  case 'v': clr = elcVerde;   break;
-                                          case 'r': clr = elcRojo;    break;
-      case 'x': clr = elcCyan;    break;  case 'a': clr = elcAzul;    break;
-      case 'y': clr = elcYellow;  break;  case 'c': clr = elcCastano; break;
-      case 'z': clr = elcMagenta; break;
+      case 'k': clr = elcBlack;   break;  case 'n': clr = elcNegro; break;
+      case 'g': clr = elcGreen;   break;  case 'v': clr = elcVerde; break;
+      case 'c': clr = elcCastano; break;  case 'r': clr = elcRojo;  break;
+      case 'z': clr = elcMagenta; break;  case 'a': clr = elcAzul;  break;
       case 'o':
       default:  clr = o_color;
       }
@@ -263,12 +261,12 @@ void elMundo::make4guns(const char *param_string)
   PASTE_1GUN('A','Z',0,x1,y1,Id,elcRed);
   PASTE_1GUN('A','Z',1,x2,y2,Ro,elcYellow);
   PASTE_1GUN('A','Z',2,x3,y3,Rx,elcGreen);
-  PASTE_1GUN('A','Z',3,x4,y4,Rc,elcBlue);
+  PASTE_1GUN('A','Z',3,x4,y4,Rc,elcBlack);
   nextGeneration();
   PASTE_1GUN('a','z',0,x1,y1,Id,elcRed);
   PASTE_1GUN('a','z',1,x2,y2,Ro,elcYellow);
   PASTE_1GUN('a','z',2,x3,y3,Rx,elcGreen);
-  PASTE_1GUN('a','z',3,x4,y4,Rc,elcBlue);
+  PASTE_1GUN('a','z',3,x4,y4,Rc,elcBlack);
   add(0,0,0);
   fprintf(stderr, "4guns(%s,%d:%d:%d:%d)\n", sign, gunCfg[sign[5]-'0'].p,
                                                    gunCfg[sign[6]-'0'].p,
@@ -333,9 +331,8 @@ elRecolorator::elRecolorator(const char *R, int x0, int x1, int y0, int y1)
     case 'o': cR[i] = elcDefault;   break;
     case 'r': cR[i] = elcRojo;      break;
     case 'v': cR[i] = elcVerde;     break;
-    case 'a': cR[i] = elcAzul;      break;
-    case 'x': cR[i] = elcCianico;   break;
     case 'c': cR[i] = elcCastano;   break;
+    case 'a': // same as magenta
     case 'z': cR[i] = elcMagenta;   break;
     case '%': cR[i] = elcRandomRed; break;
     case '*': cR[i] = elcRandomAny; break;
@@ -351,10 +348,10 @@ int elRecolorator::recolor(int x, int y, int clr)
     int newClr = cR[clr];
     switch (newClr) {
     case elcRandomRed: return (rand() & 1) ? elcRed : elcBlack;
-    case elcRandomAny: return  rand() % 5;
-    default:           return newClr;
-  } }
-  else return clr;
+    case elcRandomAny: return (rand() & 3);
+    default:           return newClr; //^ only using black to yellow colors
+  } }                                 //  (RG genes), to avoid magenta that
+  else return clr;                    //  would quickly displace all colors
 }
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 int elTerminator::recolor(int x, int y, int clr)

@@ -1,5 +1,5 @@
 //------------------------------------------------------+----------------------
-// juego de la vida   el Mundo (the World type A) code  | (c) Epi MG, 2002,2011
+// juego de la vida   el Mundo (the World type A) code  | (c) Epi MG, 2002-2026
 //------------------------------------------------------+----------------------
 #include <stdio.h>     // elMundo-A (the World type A) implemented with Arrays
 #include <string.h>    // (the code was converted from epiLife.java applet 2.3
@@ -45,9 +45,9 @@ class elMundoA : public elMundo
 /*   color genes                   .... .... .... .... BGR. .... .... .... */
 /*   sum of color genes (*)        XXXB XGXR .... .... .... .... .... .... */
 /*                                                                         */
-/* (*) Because of overflow, we can't tell 4 blue neighbors from 1 green;   */
-/*     but we don't have to - for new cell to be born, the position should */
-/*     have exactly 3 "parents", which rules out the case of 4 blue cells. */
+/* (*) Because of overflow, we cannot tell 4 red neighbors from one green, */
+/*     but we don't need to - for new cell to be born, the position should */
+/*     have exactly 3 "parents", which rules out the case of 4 red cells.  */
 /*                                                                         */
 /* Of course, such trick will not work in other variants of Life that have */
 /* different born rules (for example, HighLife b36s23, LongLife b345s5, or */
@@ -122,21 +122,17 @@ private:
     Uright_incr[8], both_incr[8]; /* color and neighbor counters)            */
 
 public:
-  void setColorRules(const char *ruleString)
+  void setColorRules(const char *) // (ruleString)
   {
-    int r, g, b, i, color, clr_incr;
-
-    for (r = 0; r < 4; r++) {
-      for (g = 0; g < 4; g++) {
-        for (b = 0; b < 4; b++) {
-          i = r + (g << 2) + (b << 4);
-          color = ((r < 2) ? 0 : 1)  /* - color for the cell with 'r' red */
-                + ((g < 2) ? 0 : 2)  /* neighbors, 'g' green and 'b' blue */
-                + ((b < 2) ? 0 : 4); /* ones...                           */
-          if (color == 7) color = 0; /* ... but white is forbidden        */
-          color_rules[i] = color;
+    int r, g, b, clr_incr;        // default rules: blue gene makes magenta
+    for (r = 0; r < 4; r++) {     // children, red and green ones inherited
+      for (g = 0; g < 4; g++) {   // only when at least 2 parents have them
+        for (b = 0; b < 4; b++) { //
+          color_rules[r + (g << 2) + (b << 4)] =
+                                       (b > 0) ? 5 : ( ((r < 2) ? 0 : 1)
+                                                     + ((g < 2) ? 0 : 2) );
     } } }
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
       r = (i & 1);
       g = (i & 2);
       b = (i & 4); clr_incr = r + (g << 1) + (b << 2);
@@ -223,6 +219,10 @@ private:
                 NvalR; /* the value for N(+1) cell (see diagram above)    */
 
     elMundoA *ref = static_cast<elMundoA *>(generic_ref);
+    if (ref != this) {
+      memcpy(      rules, ref->      rules, sizeof(      rules));
+//    memcpy(color_rules, ref->color_rules, sizeof(color_rules));
+    }
     adjustSize(Usize, Upos, Uval,   ref->Ulen+2);
     adjustSize(Nsize, Npos, Nval, 2*ref->Ulen+2); Nlen = 0;
     adjustSize(Wsize, Wpos, Wval,   ref->Ulen+2); Wlen = 0;
@@ -561,10 +561,10 @@ public:
         new_clr =          eo.recolor(x+1, y, rightCOLOR(val));
         if (new_clr != elcDead) new_val += rightVALUE(new_clr);
       }
-      if (new_val) { Upos[j]  =  Upos[i];    /* currently it is not possible */
-                     Uval[j++] = new_val; }  /* to add new cells, only death */
-    } Ulen = j;                              /* and recolor works            */
-  }
+      if (new_val) { Upos[j]  =  Upos[i];   // elObservador::recolor() cannot
+                     Uval[j++] = new_val; } // add new cells, it only changes
+    } Ulen = j;                             // color, or kills by using color
+  }                                         // with special value (elcDead=8)
 /* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
   void getFitFrame(int &xmin, int &xmax, int &ymin, int &ymax)
   {
@@ -580,8 +580,8 @@ public:
     }
     else {
       xmin = XvMin; xmax = XvMax; // when the world is empty, preserve status
-      ymin = YvMin; ymax = YvMax; // quo (so the screen will not flicker)
-  } }
+      ymin = YvMin; ymax = YvMax; // quo by keeping old min and max, to avoid
+  } }                             // unnecessary frame repaint (and flicker)
 };
 elMundo *new_elMundoA() { return new elMundoA(); }
 //-----------------------------------------------------------------------------

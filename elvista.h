@@ -1,5 +1,5 @@
 //------------------------------------------------------+----------------------
-// juego de la vida      el Vista (the View) header     | (c) Epi MG, 2002,2011
+// juego de la vida      el Vista (the View) header     | (c) Epi MG, 2002-2026
 //------------------------------------------------------+----------------------
 #ifndef EL_VISTA_H_INCLUDED
 #define EL_VISTA_H_INCLUDED
@@ -57,6 +57,7 @@ protected:
   QRect visPreSelect; // selection in process (right-dragging), vista coords
   QRect absSelection; // block has been selected, absolute (world) coordinates
 };
-extern QIcon *enBlancoIco, *enRojoIco, *enCastanoIco, *enVerdeIco, *enAzulIco;
+extern QIcon *enBlancoIco, *enRojoIco, *enCastanoIco, *enVerdeIco,
+                           *enAzulIco, *enMagentaIco, *enNegroIco;
 /*---------------------------------------------------------------------------*/
 #endif                                                /* EL_VISTA_H_INCLUDED */
