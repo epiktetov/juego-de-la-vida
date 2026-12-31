@@ -65,6 +65,7 @@ public slots:
 public:    jdlvFrame(const char *fileToLoad);
   virtual ~jdlvFrame() { }
   void LoadTheWorld(QString filename);
+  void ClearTheWorld(QString newName); void ShowTheWorld();
 protected:
   void SetWinTitle();
   void PreparePlay();

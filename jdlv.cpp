@@ -8,8 +8,9 @@
 #include <QToolBar>
 #include <QProxyStyle>
 #include "jdlv.h"
-#include "elmundo.h" /* class elMundo, elObservador */
-#include "elvista.h" /* class elVista               */
+#include "elmundo.h"  /* class elMundo, elObservador */
+#include "elvista.h"  /* class elVista               */
+#include "elenlace.h" /* class elEnlace link to µMup */
 #include "version.h"
 
 static jdlvFrame *mainWin;
@@ -40,8 +41,10 @@ int main(int argc, char *argv[])
   app.setWindowIcon(QIcon(":/jdlv48.png"));
 #endif
   const char *filename = NULL, // TODO: move option4g to Lua script
-             *option4g = NULL;
-  if (argc > 1) {
+             *option4g = NULL,
+             *linkName = NULL;
+       if (argc > 2 && strcmp(argv[1],"-link") == 0) linkName = argv[2];
+  else if (argc > 1) {
     if (strcmp(argv[1],"-4g") == 0) option4g = argv[2] ? argv[2] : "*";
                                else filename = argv[1];
   }
@@ -50,6 +53,7 @@ int main(int argc, char *argv[])
     mainWin->getPrimeWorld()->make4guns(option4g);
     mainWin->getCurrentVista()->resize_to_fit();
   }
+  if (linkName) new elEnlace(linkName, mainWin);
   return app.exec();
 }
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -208,13 +212,19 @@ jdlvFrame::jdlvFrame (const char *fileToLoad) : nextWorld(NULL),
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 void jdlvFrame::LoadTheWorld (QString filename)
 {
+  ClearTheWorld        (filename);
+  primeWorld->pasteFile(filename); ShowTheWorld();
+//+  primeWorld->pasteFile(filename.cStr()); ShowTheWorld();
+}
+void jdlvFrame::ClearTheWorld (QString filename)
+{
   if (isChanged) reLoad->setEnabled(false); isChanged = false;
   if (eM & elModePlay) DoPlayStop(); worldFilename = filename;
   genNo = 0;  playGen->setText("0");
   primeWorld->clearTheWorld();
-  primeWorld->pasteFile(filename.cStr()); vista->lookAtThis(primeWorld);
-  SetWinTitle();                          vista->resize_to_fit();
 }
+void jdlvFrame::ShowTheWorld() { vista->lookAtThis(primeWorld); SetWinTitle();
+                                 vista->resize_to_fit();                     }
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 void jdlvFrame::SetWinTitle()
 {

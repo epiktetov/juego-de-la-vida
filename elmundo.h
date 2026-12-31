@@ -15,17 +15,24 @@ extern elMatriz Id, Ro, Rc, Rx, Fx, Fy;
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 class elMundo
 {
-public:    elMundo() { }    static void initRegExs(void);
+public: elMundo() : cX0(0), cX(0), pAtX(0), pInRLE(false),
+                    cY0(0), cY(0), pAtY(0), pEnded(false)
+  { }
   virtual ~elMundo() { }
+  static  void initRegExs(void);
   virtual void setColorRules(const char *ruleString) = 0;
   virtual void setRules     (QString     ruleString);
   virtual void setRules(int born_bit_mask, int stay_bit_mask) = 0;
 
-  void pasteFile  (QString filename, int atX = 0, int atY = 0);
-  void pasteString(QString contents, int atX = 0, int atY = 0,
-                                elMatriz& M = Id, int o_color = elcDefault);
+  void pasteFile (QString filename, int atX = 0, int atY = 0);
+  void pasteBegin                  (int atX = 0, int atY = 0);
+  void pasteString(QString pattern, int atX = 0, int atY = 0,
+                               elMatriz& M = Id, int o_color = elcDefault);
+  void pasteEnd();
+  bool pasteLine(QString line);
 protected:
-  void pasteStart(int atX = 0, int atY = 0); int cX0, cX, cY0, cY;
+  void pasteStart(int atX = 0, int atY = 0);  int cX0, cX, cY0, cY, pAtX, pAtY;
+  bool pInRLE, pEnded;
   void pasteLIFE_add(QString line);
   bool pasteRLEX_add(QString line, elMatriz& M = Id, int o_color = elcDefault);
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -83,7 +90,7 @@ class elSalvador : public elObservador
   elMundo &world;             QString rle;
 public:
   elSalvador(elMundo& mundoParaSalvar) : world(mundoParaSalvar) { }
-  void save(bool conColores);
+  void save(bool conColores = true);
   virtual void flush (QString line);
   virtual void observe(int x, int y, int clr);
 };

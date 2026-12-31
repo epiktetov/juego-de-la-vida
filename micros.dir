@@ -8,6 +8,9 @@ elMundo (the World) keeps the world of Life cells              |elmundo.h
 elVista (the View) is responsible for visual representation,   |elvista.h
               double-inherited from QWidget and elObservador   |elvista.cpp
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -|- - - - - - - -
+elEnlace = link to µMup text editor                            |elenlace.h
+                                                               |elenlace.cpp
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -|- - - - - - - -
 Qt project file, adds jdlv.icns                                |jdlv.pro
 Qt resource file adds jdlv48.png and other files to executable |jdlv.qrc
 MacOS info.plist                                               |jdlv.Info.plist

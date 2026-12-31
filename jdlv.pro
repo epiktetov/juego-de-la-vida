@@ -1,7 +1,7 @@
 #!qmake -- Qt project file for jdlv
 TARGET   = jdlv
-HEADERS += jdlv.h   elmundo.h                 elvista.h
-SOURCES += jdlv.cpp elmundo.cpp elmundo-a.cpp elvista.cpp
+HEADERS += jdlv.h   elmundo.h                 elvista.h   elenlace.h
+SOURCES += jdlv.cpp elmundo.cpp elmundo-a.cpp elvista.cpp elenlace.cpp
 macx {
   ICON = jdlv.icns
   QMAKE_INFO_PLIST = jdlv.Info.plist
@@ -18,6 +18,7 @@ RESOURCES = jdlv.qrc
 greaterThan(QT_MAJOR_VERSION,4) {
   QT += widgets
 }
+QT += network # QLocalServer (link to µMup07, see elenlace.cpp)
 unix: QtPLATF = unix
 macx: QtPLATF = macx
 win32:QtPLATF = win32

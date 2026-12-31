@@ -568,13 +568,14 @@ public:
 /* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
   void getFitFrame(int &xmin, int &xmax, int &ymin, int &ymax)
   {
-    if (Ulen) {
-      xmin = xmax = X(Upos[0]);
-      ymin =        Y(Upos[0]);
-      for (int i = 1; i < Ulen; i++) {
-        int x = X(Upos[i]);
-        if (x < xmin) xmin = x;
-        if (x > xmax) xmax = x;
+    if (Ulen) {       // X(pos) is the left cell of a pair, but only the
+      xmin =  maxpos; // right one may be alive (left/right edge of pair
+      xmax = -maxpos; // == leftmost/rightmost alive cell in that pair)
+      ymin = Y(Upos[0]);
+      for (int i = 0; i < Ulen; i++) {
+        int x0 = X(Upos[i]), x1 = x0;
+        if (!(Uval[i] & left_alive_mask)) x0++; if (x0 < xmin) xmin = x0;
+        if   (Uval[i] & right_alive_mask) x1++; if (x1 > xmax) xmax = x1;
       }
       ymax = Y(Upos[Ulen-1]);
     }

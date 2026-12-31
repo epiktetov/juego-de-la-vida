@@ -1,9 +1,10 @@
+.DS_Store
+.qmake.stash
 Makefile*
 version.h
+moc_*.h
 moc_*.cpp
 qrc_*.cpp
 obj/
-object_script.mim.*
 *.app/
-bundle/
 release/

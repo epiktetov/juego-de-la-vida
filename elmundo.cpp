@@ -56,36 +56,51 @@ void elMundo::pasteFile (QString filename, int atX, int atY)
 {
   QFile file(filename);
   if (! file.open(QIODevice::ReadOnly | QIODevice::Text)) return;
-  QTextStream in(&file);                       setRules(0x8,0xC);
-  while (! in.atEnd()) {
-    QString line = in.readLine();
-         if (line.isEmpty()) continue; // always ignore completely empty lines
-    else if (line.startsWith('#')) {
-      if (line.startsWith("#R"))
-        continue; // TODO: process rules
-      else if (reCellBlock.exactMatch(line))
-        pasteStart(atX + reCellBlock.cap(1).toInt(),
-                   atY + reCellBlock.cap(2).toInt());
-      else if (line.startsWith("#C") || line.startsWith("#C"))
-        continue; // TODO: keep comments somewhere
-    }
-    else if (line.startsWith('!')) { // dblife-style comments
-        continue; // TODO: keep comments somewhere
-    }
-    else if (reRLEstart.exactMatch(line)) {
-      if (!reRLEstart.cap(3).isEmpty()) setRules(reRLEstart.cap(3).cStr());
-      pasteStart(atX, atY);
-      while (!in.atEnd())
-        if (pasteRLEX_add(in.readLine())) break; break;
-    }
-    else pasteLIFE_add(line);
-  }
-  file.close();
+  QTextStream in(&file);                    pasteBegin(atX, atY);
+  while (! in.atEnd())
+    if (pasteLine(in.readLine())) break;
+  pasteEnd();              file.close();
 }
+//- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+void elMundo::pasteBegin (int atX, int atY)
+{
+  pAtX = atX;     pInRLE = pEnded = false;
+  pAtY = atY;
+  pasteStart(atX, atY); setRules(0x8,0xC);
+}
+void elMundo::pasteEnd() { pInRLE = pEnded = false; }
+//- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 void elMundo::pasteString (QString contents, int atX,
                                              int atY, elMatriz& M, int o_color)
 {
   pasteStart(atX, atY); pasteRLEX_add(contents, M, o_color);
+}
+bool elMundo::pasteLine (QString line)
+{
+  if (pEnded) {
+    return false; // TODO: keep comments somewhere
+  }
+  if (pInRLE) return (pEnded = pasteRLEX_add(line));
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+       if (line.isEmpty()) return false; // always ignore empty lines
+  else if (line.startsWith('#')) {
+    if (line.startsWith("#R"))
+      return false; // TODO: process rules
+    else if (reCellBlock.exactMatch(line))
+      pasteStart(pAtX + reCellBlock.cap(1).toInt(),
+                 pAtY + reCellBlock.cap(2).toInt());
+    else if (line.startsWith("#C") || line.startsWith("#C"))
+      return false; // TODO: keep comments somewhere
+  }
+  else if (line.startsWith('!')) { // dblife-style comments
+      return false; // TODO: keep comments somewhere
+  }
+  else if (reRLEstart.exactMatch(line)) {
+    if (!reRLEstart.cap(3).isEmpty()) setRules(reRLEstart.cap(3).cStr());
+    pasteStart(pAtX, pAtY); pInRLE = true;
+  }
+  else pasteLIFE_add(line);
+  return false;
 }
 void elMundo::pasteStart(int atX, int atY) { cX0 = cX = atX; cY0 = cY = atY; }
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
