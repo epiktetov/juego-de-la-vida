@@ -1,5 +1,5 @@
 //------------------------------------------------------+----------------------
-// juego de la vida     Link to µMup07 text editor      | (c) Epi MG, 2026
+// juego de la vida     Link to µMup07 text editor      | (c) Epi MG, 2026-2027
 //------------------------------------------------------+----------------------
 #include <QLocalServer>
 #include <QLocalSocket>
@@ -73,7 +73,7 @@ QString elEnlace::process (QString request)
   QStringList lines = request.split('\n');
   for (int i = 0; i < lines.size(); i++) {
     QString line = lines[i];
-    ended = frame->getPrimeWorld()->pasteLine(line);
+    ended = frame->getPrimeWorld()->pasteLine(line.trimmed());
   }
   return ended ? "!" : "+";
 }

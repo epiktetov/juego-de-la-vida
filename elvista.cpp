@@ -1,5 +1,5 @@
 //------------------------------------------------------+----------------------
-// juego de la vida       el Vista (the View) code      | (c) Epi MG, 2002-2026
+// juego de la vida       el Vista (the View) code      | (c) Epi MG, 2002-2027
 //------------------------------------------------------+----------------------
 #include <QtGui> // elVista (the View) is responsible for visual representation
 
@@ -36,7 +36,7 @@ void elVista::initColors(void)
   visColors[elvcRectFill]  .setHsvF(240.0/360,0.2,1.0);
   visColors[elvcPermSelect].setHsvF(220.0/360,0.3,0.9);
 //
-  QPixmap blank("buttons/empty1.png");
+  QPixmap blank(":/empty1.png");
   QRect colorBlock(5,5,11,11);
   QPainter dc(&blank);                   enBlancoIco  = new QIcon(blank);
   dc.fillRect(colorBlock, visColors[0]); enNegroIco   = new QIcon(blank);
