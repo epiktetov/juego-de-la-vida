@@ -1,8 +1,7 @@
 #D The very first glider gun (Bill Gosper et al, 1970)
-#D refound and fixed by Dieter Leithner (before 1996)
-x = 37, y = 25
-25brbr$10bo14br3br$8bobo18br$7bobo15br4br4boo$boo3bobbo19br5boo$boo4bo
-bo15br3br$8bobo14brbr$10bo5$16boo3boo$16boo3boo$17b5o$18bobo$$18b3o6$
-19boo$19boo!
-
-Shoots bi-color gliders!
+#D refound and fixed by Dieter Leithner (before 1996),
+#D trivially colored by Epi to shoot bi-color gliders
+x = 38, y = 27
+$28br$9boo16brbr$7bo3bo14br3brr$6bo5bo13br3brr3boo$boobboobo3bo13br3br
+r3boo$boo3bo5bo14brbr$7bo3bo16br$9boo7$16boo3boo$$17bo3bo$18b3o$18b3o
+5$19boo$19boo!

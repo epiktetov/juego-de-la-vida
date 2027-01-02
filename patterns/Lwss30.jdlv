@@ -1,0 +1,7 @@
+#C Smallest known p30 LWSS gun, using a LWSS synthesis found by David
+#C Buckingham.  -- Dean Hickerson, drhickerson@ucdavis.edu -- 1/28/91
+x = 64, y = 33
+34bo$32b4o$23boo8boboo$21bobbo6bobob3o8boo$20bo12boboo10bo$12boo6bv11b
+4o$12bo7bv13bo$21bobbo$23boo13$11boo$11bo$o7boo12boo$oo5b3o7boo5bo26bo
+$8boo6bobo6bo25boo$11bo6bo6bo14bo5boo4boo9bo$11boo12bo14bobo3boo4b3o7b
+oo$24bo16bobobboo4boo$22boo17bobbo6boo$41bobo7bo$40bobo$40bo!

@@ -1,0 +1,10 @@
+#C Period 60 MWSS gun using a p60 glider gun, a p30 glider gun,
+#C and a pentadecathelon. -- David I. Bell, October 1996
+x = 65, y = 47
+41boo$40bo$29boo8bo12boo$29boo8bo7bo4boo$39bo8boo5boo$40bo4boobbo5b3o
+5boo$41boob5o6boo6boo$25bo21bo4boo$22b4o26boo$13bv7b4o9boo$12bvbv6bobb
+o9boo3bo$11bv3bvv4b4o5bo7bo$oo9bv3bvv5b4o4bo7b3o$oo9bv3bvv8bo$12bvbv$
+13bv$22bobo$23boo$23bo6$25bo$25bo$$25bo$24bobo$$24b3o3$24b3o$$24bobo$
+25bo22boo$48boo$25bo5boo12boo6bo3boo$25bo3bo3bo10b3o5bo3bobo$28bo5bo
+10boo6b5o$27bobbo3bo13boo4b3o$34bo13boo$25bo3bo3bo$24boboo3boo$24bo$
+23boo!

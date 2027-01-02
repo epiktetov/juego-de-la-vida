@@ -1,0 +1,9 @@
+#C A pseudo-period 23 glider gun (created by Dietrich Leithner, Oct. 2, 1993)
+#C Based on a p46 gun variation found by Peter Rott with a hole in the middle
+#C through which a second p46 gun can shoot its gliders without interfering.
+x = 68, y = 33
+39bo$boo27b3o$boo18boo5bo4bo11boo$28bo5bo10boo$13boo18bo$oo9boobbo15bo
+o$oo9b6o$11b4o16boo$24bo8bo$25bobbo5bo$23b3obbo4bo31boo$11b4o15b3o32bo
+o$oo9b6o$oo9boobbo$13boo26boo8b3o12boo$41boo8bo3bo10boo$boo48bo4bo$boo
+49bo3bo$$52bo3bo$51bo4bo$51bo3bo10boo$24br26b3o12boo$7boo15brr$7boo16b
+rr$20boobbrr39boo$65boo3$20boobboo$7boo16boo7boo$7boo15boo8boo$24bo!

@@ -1,0 +1,9 @@
+#C This uses the "centinal" p100 oscillator (converted to a p46 oscillator),
+#C and the standard glider-hitting-pre-block MWSS creating reaction to create
+#C a period 46 MWSS gun. -- David I. Bell, March 1995
+x = 53, y = 68
+20boo5boo$20boo5boo7$21bo5bo$20b3o3b3o$19bobbooboobbo$19b3o5b3o7$7boo
+5boo$7boo5boo5$41boo$8bo5bo26bobo7boo$7b3o3b3o27bo7boo$6boobbobobboo3b
+oo19b3o$6bo3bobo3bo3boo$6boboo3boobo$6boo7boo$41b3o$43bo7boo$28bz12bvb
+o7boo$28bzbz10bvo$28bzz9$bboo$bobo$bo$oo8$6b3o5b3o$5booboo3booboo$5boo
+boboboboboo$6bo3bobo3bo$6bobbo3bobbo$7b3o3b3o6$7boo5boo$7boo5boo!

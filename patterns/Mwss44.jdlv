@@ -1,0 +1,9 @@
+#C p44 gliderless MWSS gun, a close pendant to Paul Callahan's p44 glider gun.
+#C Dieter Leithner, 5 Apr 1997
+x = 44, y = 51
+24bo$23bobo$23bobo$21b3oboo$20bo$21b3oboo$23boboo11$36boo$18boo16bo$
+18boo14bobo$13bo20boo$13b3o$16bo$15boo4$boo38boo$obo38bobo$oboboo32boo
+bobo$bobobo32bobobo$3bo36bo$bboo36boo$b3o36b3o$b3o6bo7boo4bov7bo6b3o$b
+3o4booboo5b3obboov5booboo4b3o$b3o6bo7boo4boo7bo6b3o$bboo36boo$3bo36bo$
+bobobo32bobobo$oboboo32boobobo$obo38bobo$boo38boo$$17boo6boo$19bo4bo$
+17b3o4b3o3$17boo6boo$17boo6boo!

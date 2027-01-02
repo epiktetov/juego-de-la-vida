@@ -6,9 +6,9 @@
 #D as seen here, miraculously form a glider. Just one of these
 #D moving back and forth is called piston (see the p30 in OSCSPN2).
 #N
-x = 37, y = 9
-26bo$23b4o4bo$14bo7b4o5bo$13bobo6bobbo9boo$12ba3boo4b4o9boo$boo9ba3bor
-5b4o$boo9bo3bor8bo$13bobo$14bo!
+x = 36, y = 9
+25bo$22b4o4bo$13bo7b4o5bo$12bobo6bobbo9boo$11bv3boo4b4o9boo$oo9bv3boz
+5b4o$oo9bo3boz8bo$12bobo$13bo!
 
-Two blue cells set the color of gliders produced (except for the very
-first one, which is colored red)
+Two green cells set the color of gliders produced (except for the very
+first one, which is colored magenta <- these genes are lost after that)

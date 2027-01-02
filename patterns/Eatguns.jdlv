@@ -1,0 +1,9 @@
+#C This shows how the "kickback" glider reaction works. Here four gliders
+#C consume the output from two p30 glider guns. -- David I. Bell
+x = 63, y = 34
+53bo$53bobo$36bo17bobo$36boo16bobbo3boo$31boo4boo15bobo4boo$27boobboo
+4b3o13bobo$27boobboo4boo7bobo4bo$36boo9boo$36bo10bo$25boo$24bobo$9bobo
+11bo6boobboo$4bo4bobbo10bobbobbobboboo$5boo5boo9bo6boo22bo$oo8bo3boo8b
+obo28boo$oo10boo11boo15b3r9boo$9bobbo8bo22br$9bobo10boo19br$21boo$45bc
+$44bc$44b3c3bvv$49bvbv$51bv$28bobo$29boo$29bo$51bo$51bobo$51boo$$36bo$
+37boo$36boo!

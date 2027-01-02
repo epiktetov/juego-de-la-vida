@@ -1,0 +1,20 @@
+#C Several diagonal c/4 spaceships are shown which convert MWSS's into gliders
+#C which are then duplicated and then crash into each other. Tim Coe, Feb 1996
+x = 107, y = 76
+10bo$10boo9boo15bobo$9bobo6bo3boo17bo$3o15boobo5b3o7boobbob3oboo25boo
+7b3o4bo$ooboo4bobo5b3o9bo6boobobbobo3bo18b3oboobbo7boboob4o$5boboboboo
+6bo7bo6b4obbobooboobo14b3o5b3obo8b3oboobo10booboo$3boobo6bob3o9bobo3bo
+4bo6b3o5booboob6oboboo4bo6boo14bo4b3obo$7bo7boo7b4oboobobobo6bob3oboob
+boo3bobb3obbo9boboo11bo5boo3boobbo$8boo5boo4boob5ob4o3boboo5booboob3o
+16bo4boobo5boobobooboo3boo$10boozoo5boboo7bobo9bo6bobo3bo3bo11bo4boo5b
+3o6b3obo4bo$32bo25bobo14bo8bo6bobbo7bo$87boobbo6$81b4o$80b6o$80b4oboo$
+84boo3$86bo$84bo3bob6v$83b3o3bv5bv$83bo5bv5bv$71bobo9boboo3bv3bv$71boo
+11b3o5bo$72bo19boo$91b4o$91booboo$93boo$82b6o$81bo5bo$87bo$71boo8bo4bo
+$67b4oboo9boo$67b6o$68b4o5b4o$76bo3bo$25bo54bo$25boo52bo$24bobo49boo$
+71b3o$22b3o45bo3boo3boo$23b3o45bobbob3oboo$21bobo48b9o$19b3o54b4o$19b
+3o$18bo34boo$18bobbo30bobo11b6o$18bo3bo31bo10bo5bo$18bo3booboo44bo$18b
+o7boo29boo6bo4bo13boo$19bobboobo30bobo8boo13bo4bo$19bo38bo14boo13bo$
+20bobo48bo4bo5bo5bo$21bo39boo14bo5b6o$22bo37bobo8bo5bo$21bobo38bo9b6o$
+21bobo69b4o$24bo40boo18boo4b7o$23boo39bobo18bobobboob3oboo$23boo41bo7b
+o9boobbobboo3boo$73bo11bobbo$73bobo10bobo4boo$73boo12bo8bo$97bo$93bo3b
+o$85b4o5b4o$69b6o9b6o$68bo5bo9b4oboo$74bo13boo$68bo4bo$70boo!

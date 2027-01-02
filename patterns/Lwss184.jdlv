@@ -1,0 +1,14 @@
+#C P184 HWSS gun, using Bill Gosper's p46 shuttle (found around 1971), David
+#C Buckingham's p184 glider gun (found before 7 Jul 1996) and the Pi-to-HWSS
+#C transformation catalyzed by Kok's galaxy and a boat (by David Buckingham
+#C before 1990, simplified by Bill Gosper on 5 Aug 1996).
+#C Dieter Leithner, 20 Jan 1997
+x = 61, y = 59
+33bo$32bobo$boo29bobo$boo27b3oboo$29bo$15boo13b3oboo$oo13bobo7boo5bobo
+o3boobbobo$oo13boboo6boo11b3obo3bo12boo$16boo19boo6bo13boo$16bo21bob5o
+$39b3o$16bo$16boo21b3o$oo13boboo19bob5o$oo13bobo19boo6bo13boo$15boo21b
+3obo3bo12boo$39boobbobo$boo$boo5$19b6oboo$19b6oboo$26boo$19boo5boo$19b
+oo5boo4boo$19boo5boo3bobo15boo$19boo11bo16bo$19boob6o19bobo$19boob6o
+19boo8$53boo$30boo21bo$30boo19bobo$35boo3bvv9boo$35bobobbobo$37bo4bo$
+36bobbobbo$39b3o$22boo$21bobo$21bo$20boo$26boo$27bo$24b3o$24bo$37boo$
+38bo$35b3o$35bo!

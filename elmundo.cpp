@@ -236,7 +236,29 @@ gunCfg[] =
     "oo3bo4boboboo3b4o$8boo3bo5boo3bobbo$10bobo10bo$11bo8bobbo$$26bobo$28bo"
     "$24bo$26bo$25bo$$11boo$11boo4bo$oo6boo6b5oboo$oo5b3o5bobboo4bo$8boo5b"
     "oo8bo12bo$11boo4bo7bo10bobo$11boo12bo11boo$24bo8boo$22boo9bobo$35bo$"
-    "35boo!", 60 }
+    "35boo!", 60 },
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - 8 - Lwss30.jdlv -
+  { -144,-11, 0,0, 0,0, 0,0,
+    "34bo$32b4o$23boo8boboo$21bobbo6bobob3o8boo$20bo12boboo10bo$12boo6bo11b"
+    "4o$12bo7bo13bo$21bobbo$23boo13$11boo$11bo$o7boo12boo$oo5b3o7boo5bo26bo"
+    "$8boo6bobo6bo25boo$11bo6bo6bo14bo5boo4boo9bo$11boo12bo14bobo3boo4b3o7b"
+    "oo$24bo16bobobboo4boo$22boo17bobbo6boo$41bobo7bo$40bobo$40bo!", 830 },
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - 9 - Mwss44.jdlv -
+  { -118,-10, 0,0, 0,0, 0,0,
+    "24bo$23bobo$23bobo$21b3oboo$20bo$21b3oboo$23boboo11$36boo$18boo16bo$"
+    "18boo14bobo$13bo20boo$13b3o$16bo$15boo4$boo38boo$obo38bobo$oboboo32boo"
+    "bobo$bobobo32bobobo$3bo36bo$bboo36boo$b3o36b3o$b3o6bo7boo4boo7bo6b3o$b"
+    "3o4booboo5b3obbooo5booboo4b3o$b3o6bo7boo4boo7bo6b3o$bboo36boo$3bo36bo$"
+    "bobobo32bobobo$oboboo32boobobo$obo38bobo$boo38boo$$17boo6boo$19bo4bo$"
+    "17b3o4b3o3$17boo6boo$17boo6boo!", 944 },
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - : - Mwss46.jdlv -
+  { -132,-26, 0,0, 0,0, 0,0,
+    "7boo$7boo5bo$13b3o9boo$12bobobo7bobo$13bobbo7bo$13b3o8b3o25bo$14bo37bo"
+    "o8boo$53boo7boo$48boobboo$24b3o$24bo$7bo7bo8bobo8bo$25boo7bo13boobboo$"
+    "5b3o7b3o16b3o16boo7boo$6booboobooboo35boo8boo$7b3o3b3o36bo$8bo5bo9$3bo"
+    "boo$b3oboo$o$b3oboo$3bobo$3bobo$4bo30boo$34bobo15boo$33boobo15boo$22bo"
+    "o10boo$5boo14booboo9bo$5boo15bobbo$22bobbo9bo$23boo9boo$33boobo15boo$"
+    "23boo9bobo15boo$22bobbo9boo$5boo15bobbo$5boo14booboo$22boo!", 946 }
 };
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 void elMundo::pasteGun1 (int atX, int atY, char Aj,
@@ -264,10 +286,13 @@ void elMundo::make4guns(const char *param_string)
       N = rand() % 52; sign[i] = (N < 26) ? (N+'A') : (N-26+'a');
   } }
   for (i = 0; i < 4; i++) {
-    if (('0' <= (c = params[i+5].unicode()) && c <= '7')) sign[i+5] = c;
+    if (('0' <= (c = params[i+5].unicode()) && c <= ':')) sign[i+5] = c;
     else {
-      N = rand() % 8; sign[i+5] = N+'0';
+      if (i == 0 && c == '+') N = rand() % 11;
+      else                    N = rand() %  8;
+      sign[i+5] = N+'0';
   } }
+  bool noSS = (sign[5] < '8');
 #define PASTE_1GUN(A,Z,k,x,y,M,color) \
   if (A <= (c = sign[k]) && c <= Z) { \
     i = sign[k+5] - '0';              \
@@ -276,17 +301,17 @@ void elMundo::make4guns(const char *param_string)
   PASTE_1GUN('A','Z',0,x1,y1,Id,elcRed);
   PASTE_1GUN('A','Z',1,x2,y2,Ro,elcYellow);
   PASTE_1GUN('A','Z',2,x3,y3,Rx,elcGreen);
-  PASTE_1GUN('A','Z',3,x4,y4,Rc,elcBlack);
+  if (noSS) PASTE_1GUN('A','Z',3,x4,y4,Rc,elcBlack);
   nextGeneration();
   PASTE_1GUN('a','z',0,x1,y1,Id,elcRed);
   PASTE_1GUN('a','z',1,x2,y2,Ro,elcYellow);
   PASTE_1GUN('a','z',2,x3,y3,Rx,elcGreen);
-  PASTE_1GUN('a','z',3,x4,y4,Rc,elcBlack);
+  if (noSS) PASTE_1GUN('a','z',3,x4,y4,Rc,elcBlack);
   add(0,0,0);
   fprintf(stderr, "4guns(%s,%d:%d:%d:%d)\n", sign, gunCfg[sign[5]-'0'].p,
                                                    gunCfg[sign[6]-'0'].p,
                                                    gunCfg[sign[7]-'0'].p,
-                                                   gunCfg[sign[8]-'0'].p);
+                                            noSS ? gunCfg[sign[8]-'0'].p : 0);
 }
 //-----------------------------------------------------------------------------
 void elSalvador::save (bool conColores)

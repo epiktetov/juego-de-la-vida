@@ -1,0 +1,22 @@
+#C This is a period 120 "Heizenburp device" - it senses and duplicates gliders
+#C without affecting the original glider's path.  David I. Bell, December 1992
+x = 123, y = 153
+102boo$102boo$$89boo$89boo6$88b3o11b3o$87booboo9bo3bo$87booboo8bo5bo$
+87b5o8bo5bo$86boo3boo10bo$101bo3bo$102b3o$88boo13bo$87b5o$87bo$89b3o
+12b3o$91bo12b3o$89boo12bo3bo$89boo6bobo$97boo3boo3boo$98bo$84boo3boo$
+84bobobobo$64boo19b5o5bobo$64boo20b3o7boo$87bo8bo$77boo$77boo28boo$77b
+oo28bo$63b3o12bo29b3o$63b3o11bobo9boo19bo$62bo3bo10bobo9bo$78bo11b3o$
+61boo3boo24bo$$75boo3boo17b4o$75bobobobo12boo7bo$76b5o13boobboo3bo$61b
+3o13b3o18boobbo$65boo11bo43bo$65boo53b3o$66boo51bo$64bobo52boo$64boo3$
+59boo3boo9bobo$59boo3boo9boo39b3o$71bo4bo38booboo$61b3o8boo41booboo$
+61b3o7boo42b5o$62bo16b3o32boo3boo$78bo3bo$69bo7bo5bo$67boo9bo3bo20bo$
+59boo7boo9b3o21bobo$60bo18b3o21boo10boo$57b3o$57bo19boo$78bo$75b3o39bo
+o$75bo41boo$65bobo$68bo$64bo4bobboo$64boobobboboo$46bo21boo$46b3o$49bo
+$48boo7$48boo3boo$51bo$48bo5bo$49booboo$50bobo$51bo$51bo$$68bo4bo$48bo
+o19bo3bobo9boo$49bo17b3o3boo11bo$46b3o3boo32bobo6bobo$46bo5boo33boo6bo
+3bo$99bo7bo$95bo4bo4b4o$83b3o13bo4boboboo$78boo3bo11bo3bo3bobbob3o8boo
+$78bobo3bo10bobo6boboboo9boo$80bo24b4o$80boo25bo$69boo25bo$69boo12boo
+11bobo$83bobo10boo$84b3o$85boo5boo$82boo8boo$82b3o$105bobo$100boo3bobb
+o$83boo8boobboob3o5boo6boo$83boo7bobo3bo3bo3bo3boo4boo$91bo8bobo5boo$
+91bobbo6boobbobbo$91bo13bobo$84boo6bobo$83bobo7boo$83bo$82boo$$30b3r$
+32br$31br28$3v$bbv$bv!

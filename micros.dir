@@ -21,5 +21,7 @@ zlib-style license                                             |LICENSE
 Java applet for Conway's Game of Life (colorized)              |epiLife.java
 Copyright 1999,2002 by Michael Epiktetov, epi@ieee.org         |
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -|- - - - - - - -
-local collection(s)                                            |../Life/patterns
-                                            colorized patterns |patterns
+some colorized patterns                                        |patterns
+interesting gus battles                                        |4gun.lua
+                                      other local collection(s)|../Life/patterns
+---------------------------------------------------------------|----------------

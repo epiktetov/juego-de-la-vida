@@ -1,0 +1,28 @@
+#C p30 In-line Heisenburp Device
+#C The device detects gliders in a p30 stream without affecting their
+#C path or timing. The input stream comes from the NW and enters into
+#C the device at the upper left. For each input glider passing through
+#C the device an additional glider is injected into the glider stream
+#C 16 generations behind the input glider. The output stream emerges
+#C in SEward direction at lower right. -- Dieter Leithner, 29 Sep 1996
+x = 85, y = 77
+7bvbv5boo22bobo18boo$8bvv6bo21bobbo4bo13boo$8bv7bobo9bo8boo5boo11boo
+10bo4bo$17boo8bobo5boo3bo8boo5b3o10bo4bobo$27boobo6boo10boo6boo10bo7bo
+o$27booboo6bobbo18boobboo11boo4boo$27boobo8bobo18boobbobboo8boo4boo$
+15br11bobo35b4o5bobo$16brr10bo9bo27bo7bo$5boo8brr22bo$5boo30b3o$$57bob
+o$57boo$5bo52bo$4bobo$3bo3bo38bo$4b3o37bobo24boo$bboo3boo36boo24boo3$
+52bobo$51bo$3bo47bo20bo$3bo47bobbo7bo9bo$3bob3o43b3o7boo8bobo$61bobo6b
+ooboo$8bo60bo5bo$5boboo63bo11bo$5boo62boo3boo6b3o$81bo$81boo$oo3boo61b
+3o$oo3boo60boobo$b5o7bo53boo$bbobo9bo53boo$12b3o35bobo16bobo$bb3o48bo
+15bobboo$53bo22booboboo$50bobbo4boo$51b3o3bobo16bo5bo$56b3o$21bo34boo
+19booboo$3boo14bobo35bobo8b5o6bo$bbobbo14boo6bobbo26bobobboobbob3obo$b
+bo29bo11b4o11bobbobo3bo3bo$bbo25bo3bo10bo3bo12b4o5b3o$bbobo11bo12b4o
+14bo13boo7bo$bbobo11boo25bobbo9bo$3bo11bobo39boo8boo7bo$49b3o4boo10bo
+5boo4b3o$22bo27bo14b3o7boobbo3bo$oo3boo14boo27bo14bo$o5bo14bobo25b3o
+26bo5bo$78boo3boo$bo3bobboo24boo13b3o$bb3o4boo23bobo12b3o11boboo$8bo
+15bo4boo6bo26boobobo11bo$23bobobbobbobbobbo11b3o13boboo11bobo$23boobob
+3o6bo12bo14boboo11bobo$11boo10booboo6bobo6boo5bo13bobo15bo$11boo10boob
+o7boo7bobo3b3o14bo15bo$23bobo19bo33bobbo$5bo18bo20boo33boo$3booboo$$bb
+o5bo$46boo9b3o$bbooboboo29bo7bobbo9bo$37bo3boo7bo7bo5bo$14boo21bo5bo6b
+o12b4o$6b4o4boo22b5o7bo11boobobo3boo$5b6o6boo6boo19bobbo11b3obobbobboo
+$4boboo3bo5b3o5boo19boo14boobobo$4bo5bo6boo44b4o$5bo8boo48bo$14boo!

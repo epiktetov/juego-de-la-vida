@@ -1,0 +1,22 @@
+#C Six basic puffer engines:
+#C
+#C (blank) The Schick engine, with period 12. By itself, leaves no exhaust.
+#C (red)   Period 12 engine by David Buckingham, produces a tub every 24 gen
+#C (brown) Period 20 engine by Bill Gosper,  becomes a period 140 puffer
+#C                   which leaves much debris (after about 2000 generations)
+#C
+#C (blank) Period 16 engine found by Tim Coe. By itself, leaves no exhaust.
+#C (green) Period 20 engine by Robert Wainwright, produces a loaf every 40 gen
+#C (black) Period 32 engine by Bill Gosper, produces 4 blinkers and a pair of
+#C bookends every 128 generations -- this was the first puffer train found
+#C
+#C NOTE: crop a signle engine - they would interfere with each other!
+#C
+x = 52, y = 54
+20brr19bcc$4o15brrbrr16bccbcc$o3bo15b4r17b4c$o20brr19bcc$bobbobboo$6b
+3o$bobbobboo14br20bc$o21brr19bcc$o3bo16brr19bcc$4o18brr19bcc5$23b5r13b
+cc$23br4br11bccbcc$23br17b4c$24br17bcc10$46bo$21bvv22bo$20bvvb4v18bo5b
+o$21b6v18b6o$6o16b4v$o5boo$o5boboo39b3o$bo3bo12b10v22boo$3bo14bv28bo$b
+boo14bv27boo$b4o14bv25boo$ooboo41boo$boo$$21bvv$20bvvb4v3bvv14boo$21b
+6vbbvvb3v10boo$22b4v4b5v11boo$31b3v13bo$50boo$49b3o3$45b6o$45bo5bo$45b
+o$46bo!

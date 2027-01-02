@@ -1,0 +1,13 @@
+#C This is a period 120 LWSS gun,  which uses a period 120 glider gun impacting
+#C into a pair of queen bees (queen bees glider to LWSS reaction was originally
+#C found by Paul Callahan). By moving upper left glider reflector further away,
+#C LWSS guns with an arbitrarily large period may be constructed.
+#C David I. Bell, April 1995
+x = 70, y = 60
+22boo$22boo10$20boo3boo$$21bo3bo$22b3o$22b3o$$9bobbo4bobbo$7b3obb6obb
+3o11boo$9bobbo4bobbo14bo$35bobo4bo$36boo3bobo$39boo3bo14bvv$39boo3bo
+13bvbv$39boo3bo12b3v4boo$41bobo12b3v4bobb4o$24bo17bo6bo7b3v4boob3o$24b
+4o19boo9bvbv$8bo16b4o19boo9bvv$7bobo5boo8bobbo10br$5boo3bo14b4o11br$oo
+3boo3bo4boboboo3b4o4boo4b3r$oo3boo3bo5boo3bobbo7bobo$7bobo10bo13bo$8bo
+8bobbo13boo4bobo$40boo$41bo3$16bo$15bobo$13boo3bo$8boo3boo3bo$8boo3boo
+3bo$15bobo$16bo4$26boo3boo$$27bo3bo$28b3o$28b3o5$29boo$29boo!

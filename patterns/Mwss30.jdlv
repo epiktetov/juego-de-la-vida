@@ -1,0 +1,21 @@
+#C Period 30 MWSS gun constructed by three LWSS guns in which two LWSSs
+#C "hammer" another LWSS to form a MWSS.  -- Dieter Leithner, May, 1994
+x = 63, y = 107
+45bo10boo$44b4o8boo$27boo14boobobo$27bobbo11b3obobbobboo$19b5o7bo11boo
+bobo3boo$18bo5bo6bo12b4o9bo$18bo3boo7bo7bo5bo10b3o$19bo7bobbo9bo14bo3b
+o$27boo9b3o13bob3obo$55b5o$34bo$34b3o$37bo$36boo$47bo$45bobo8bobboo$
+38b3o5boo8bobo$38b3o14boo$37bo3bo12boo$54boobo$36boo3boo12b3o$$5boo$5b
+oo49boo3boo$42boo15bo$41bobo12bo5bo$43bo13booboo$58bobo$59bo$43bo15bo
+5$bboo3boo31b3o15boo$4b3o32bo3bo14boo$3bo3bo30bo5bo$4bobo31bo5bo$5bo4b
+oo29bo$11bo27bo3bo$11bobo5boo19b3o$12boo5bobo19boo$22bo11bobo4bo$bb3o
+14bobbo10bobbo4bo$8bobo11bo9boo5boo$bbobo4boo8bobo8boo3bo8boo$b5o3bo9b
+oo11boo10boo$oo3boo17bo8bobbo$oo3boo15boo10bobo$23boo$$3bo12bo$boo14bo
+o$16boo$o$$bobbo$3boo$9boo9b3o$bo7bobbo9bo$o3boo7bv7bo5bo$o5bo6bv12b4o
+9boo$b5o7bo11boobobo3boo3boo$9bobbo11b3obobbobboo$9boo14boobobo$26b4o$
+27bo$40bo$38booboo$$37bo5bo$57boo$37booboboo13boo3$38bo$38bobbo$38bo$
+41boo$42bo$40bobo15bo$40boo15b3o$56b5o$55boo3boo$35boo3boo$35bo5bo$55b
+oo$36bo3bo13bo$37b3o17bo$54bobbo$54booboo$56boo$43b3o$35boo8bo$36bo7bo
+8boo3boo$33b3o17boo3boo$33bo20b5o$55bobo$25bo8bobbo$24bobo10bo17b3o$
+17boo3boo3bo5boo3bobbo$17boo3boo3bo4boboboo3b4o$22boo3bo14b4o5boo$24bo
+bo5boo8bobbo5boo$25bo16b4o$41b4o10boo$41bo13boo!
+

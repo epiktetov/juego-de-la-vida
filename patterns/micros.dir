@@ -1,10 +1,43 @@
-Acorn                                   (2 cells set the color)|acorn.jdlv
-Gun24                                   (2 cells set the color)|Gun24.jdlv
-Gun30                                   (2 cells set the color)|Gun30.jdlv
-Gun44                                   (2 cells set the color)|Gun44.jdlv
+Acorn                        (for all patterns in this section |acorn.jdlv
+Gun24                        just two green cells define color |Gun24.jdlv
+Gun30 - the Original         of the generated cell population) |Gun30.jdlv
+Gun44                                                          |Gun44.jdlv
+Gun46                                                          |Gun46.jdlv
+Gun50                                                          |Gun50.jdlv
+Gun60 <- doubling period of the original gun, by removing half |Gun60.jdlv
+Gun60a      of generated gliders with another same-preriod gun |Gun60a.jdlv
+Gun72                                                          |Gun72.jdlv
+Gun90                                                          |Gun90.jdlv
+Gun94                                                          |Gun94.jdlv
+Gun104                                                         |Gun104.jdlv
+Lwss30 - smallest known p30 LWSS gun                           |Lwss30.jdlv
+Mwss30                                                         |Mwss30.jdlv
+Hwss30                                                         |Hwss30.jdlv
+Mwss44 - gliderless MWSS gun                                   |Mwss44.jdlv
+Mwss46                                                         |Mwss46.jdlv
+Mwss46a - period 46 MWSS gun                                   |Mwss46a.jdlv
+Lwss184                                                        |Lwss184.jdlv
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -|- - - - - - - -
 Gun22      -- shoots bi-color gliders                          |Gun22bi.jdlv
 Gun30(3QB) -- shoots bi-color gliders                          |Gun30bi.jdlv
 Gun36      -- shoots bi-color gliders                          |Gun36bi.jdlv
 Osc30x8                                        (one red glider)|Osc30x8.jdlv
+Osc32                                                          |Osc32.jdlv
 Osc42                                                          |Osc42.jdlv
 Osc144x2: non-trivial double period with colors considered (RA)|Osc144x2.jdlv
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -|- - - - - - - -
+Gun15 = Gun30 with injection from two LWSS colliding, colored  |Gun15.jdlv
+Gun23 = double Gun46, second one kinda spread apart to inject  |Gun23.jdlv
+Gun35                                                          |Gun35.jdlv
+Gun64 multicolor                                               |Gun64.jdlv
+Lwss44                                                         |Lwss44.jdlv
+Mwss60                                                         |Mwss60.jdlv
+Lwss120                                                        |Lwss120.jdlv
+Gun46puff16                                                    |Gun46puff16.jdlv
+Diagfun                                                        |Diagfun.jdlv
+Eatguns demo using "kickback" glider reaction                  |Eatguns.jdlv
+Engines (crop a signle engine, they interfere with each other) |engines.jdlv
+Heisenburp#1                                                   |Heisenburp1.jdlv
+Heisenburp#2                                                   |Heisenburp2.jdlv
+Heisenburp#3 - p30 in-line Heisenburp Device                   |Heisenburp3.jdlv
+---------------------------------------------------------------|----------------
